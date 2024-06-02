@@ -12,10 +12,11 @@ module Rtlize
       self.class.run(@filename, @source, context)
     end
 
-    def self.run(filename, source, context)
-      allowed_extensions = ['sass', 'css', 'scss']
-      extension = context.pathname.basename.to_s.split('.').length > 1 ? context.pathname.basename.to_s.split('.')[-1] : nil
-      if extension && allowed_extensions.include?(extension) && context.pathname.basename.to_s.match(/\.rtl/i)
+    def self.run(_filename, source, context)
+      allowed_extensions = %w[sass css scss]
+      asset_filename = asset_filename(context)
+      extension = asset_filename.to_s.split('.').length > 1 ? asset_filename.to_s.split('.')[-1] : nil
+      if extension && allowed_extensions.include?(extension) && asset_filename.to_s.match(/\.rtl/i)
         Rtlize::RTLizer.transform(source)
       else
         source
@@ -29,6 +30,14 @@ module Rtlize
 
       result = run(filename, source, context)
       context.metadata.merge(data: result)
+    end
+
+    private_class_method def self.asset_filename(asset)
+      if asset.respond_to?(:filename)
+        asset.filename
+      else
+        asset.pathname.basename
+      end
     end
   end
 end
