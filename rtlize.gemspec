@@ -3,11 +3,11 @@ require "rtlize/version"
 
 Gem::Specification.new do |s|
   s.name        = "rtlize"
-  s.summary     = "Automatic CSS layout switcher (from LTR to RTL)"
+  s.summary     = "Automatic CSS layout switcher (from LTR to RTL) origin http://github.com/maljub01/RTLize"
   s.version     = Rtlize::VERSION
-  s.authors     = ["Marwan Al Jubeh"]
-  s.email       = ["marwan.al.jubeh@gmail.com"]
-  s.homepage    = "http://github.com/maljub01/RTLize"
+  s.authors     = ["Mohammad Al-Joulani"]
+  s.email       = ["m.joulani@zenhr.com"]
+  s.homepage    = "https://bitbucket.org/boundlessdrop/rtlize/src/main/"
 
   s.executables = ['rtlize']
   s.files       = Dir["{app,bin,config,db,lib,test}/**/*"] + ["MIT-LICENSE", "Rakefile", "README.rdoc"]
